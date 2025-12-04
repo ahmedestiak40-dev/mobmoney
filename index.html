@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>mCash - Mobile Money</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- App Container -->
+    <div class="app-container">
+        <!-- Top Navigation -->
+        <nav class="top-nav">
+            <div class="nav-left">
+                <div class="logo">
+                    <i class="fas fa-wallet"></i>
+                    <span>mCash</span>
+                </div>
+            </div>
+            <div class="nav-right">
+                <button class="icon-btn" id="notificationsBtn">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge">3</span>
+                </button>
+                <button class="icon-btn" id="profileBtn">
+                    <i class="fas fa-user"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main App Content -->
+        <main class="main-content" id="mainContent">
+            <!-- Dashboard Screen (Default) -->
+            <div class="screen active" id="dashboardScreen">
+                <!-- User Balance -->
+                <div class="balance-card">
+                    <div class="balance-header">
+                        <span>Available Balance</span>
+                        <i class="fas fa-eye" id="toggleBalance"></i>
+                    </div>
+                    <div class="balance-amount" id="balanceAmount">
+                        <span>৳</span>
+                        <span id="currentBalance">5,250.50</span>
+                    </div>
+                    <div class="balance-footer">
+                        <span id="accountNumber">Account: 017XXXXXXXX</span>
+                        <button class="mini-btn" id="refreshBalance">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <h3>Quick Actions</h3>
+                    <div class="action-grid">
+                        <button class="action-btn" data-screen="sendMoneyScreen">
+                            <div class="action-icon send">
+                                <i class="fas fa-paper-plane"></i>
+                            </div>
+                            <span>Send Money</span>
+                        </button>
+                        <button class="action-btn" data-screen="cashOutScreen">
+                            <div class="action-icon cashout">
+                                <i class="fas fa-money-bill-wave"></i>
+                            </div>
+                            <span>Cash Out</span>
+                        </button>
+                        <button class="action-btn" data-screen="addMoneyScreen">
+                            <div class="action-icon add">
+                                <i class="fas fa-plus-circle"></i>
+                            </div>
+                            <span>Add Money</span>
+                        </button>
+                        <button class="action-btn" data-screen="payBillScreen">
+                            <div class="action-icon bill">
+                                <i class="fas fa-file-invoice-dollar"></i>
+                            </div>
+                            <span>Pay Bill</span>
+                        </button>
+                        <button class="action-btn" data-screen="mobileRechargeScreen">
+                            <div class="action-icon recharge">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <span>Mobile Recharge</span>
+                        </button>
+                        <button class="action-btn" data-screen="requestMoneyScreen">
+                            <div class="action-icon request">
+                                <i class="fas fa-hand-holding-usd"></i>
+                            </div>
+                            <span>Request Money</span>
+                        </button>
+                        <button class="action-btn" data-screen="statementScreen">
+                            <div class="action-icon statement">
+                                <i class="fas fa-history"></i>
+                            </div>
+                            <span>Statement</span>
+                        </button>
+                        <button class="action-btn" id="merchantPayBtn">
+                            <div class="action-icon merchant">
+                                <i class="fas fa-store"></i>
+                            </div>
+                            <span>Merchant Pay</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Recent Transactions -->
+                <div class="recent-transactions">
+                    <div class="section-header">
+                        <h3>Recent Transactions</h3>
+                        <button class="view-all" data-screen="statementScreen">View All</button>
+                    </div>
+                    <div class="transactions-list" id="transactionsList">
+                        <!-- Transactions will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Send Money Screen -->
+            <div class="screen" id="sendMoneyScreen">
+                <div class="screen-header">
+                    <button class="back-btn" data-screen="dashboardScreen">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <h2>Send Money</h2>
+                </div>
+                
+                <div class="form-container">
+                    <div class="input-group">
+                        <label for="recipientMobile">Recipient Mobile Number</label>
+                        <div class="input-with-prefix">
+                            <span class="prefix">+88</span>
+                            <input type="tel" id="recipientMobile" placeholder="01XXXXXXXXX" maxlength="11">
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="sendAmount">Amount (BDT)</label>
+                        <input type="number" id="sendAmount" placeholder="0.00" min="10" max="50000">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="sendReference">Reference (Optional)</label>
+                        <input type="text" id="sendReference" placeholder="e.g., Lunch money">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="sendPin">Enter PIN</label>
+                        <div class="pin-input">
+                            <input type="password" id="sendPin" maxlength="4" placeholder="****">
+                            <button class="toggle-pin" id="toggleSendPin">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <button class="btn-primary" id="confirmSendBtn">Send Money</button>
+                    
+                    <div class="quick-amounts">
+                        <span>Quick Amount:</span>
+                        <button class="quick-amount" data-amount="100">100</button>
+                        <button class="quick-amount" data-amount="500">500</button>
+                        <button class="quick-amount" data-amount="1000">1000</button>
+                        <button class="quick-amount" data-amount="5000">5000</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Money Screen -->
+            <div class="screen" id="addMoneyScreen">
+                <div class="screen-header">
+                    <button class="back-btn" data-screen="dashboardScreen">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <h2>Add Money</h2>
+                </div>
+                
+                <div class="form-container">
+                    <div class="payment-methods">
+                        <h3>Select Method</h3>
+                        <div class="method-options">
+                            <label class="method-option active">
+                                <input type="radio" name="paymentMethod" value="bank" checked>
+                                <div class="method-content">
+                                    <i class="fas fa-university"></i>
+                                    <div>
+                                        <h4>Bank Transfer</h4>
+                                        <p>Add from any bank account</p>
+                                    </div>
+                                </div>
+                            </label>
+                            
+                            <label class="method-option">
+                                <input type="radio" name="paymentMethod" value="card">
+                                <div class="method-content">
+                                    <i class="fas fa-credit-card"></i>
+                                    <div>
+                                        <h4>Credit/Debit Card</h4>
+                                        <p>Visa, MasterCard, or Amex</p>
+                                    </div>
+                                </div>
+                            </label>
+                            
+                            <label class="method-option">
+                                <input type="radio" name="paymentMethod" value="agent">
+                                <div class="method-content">
+                                    <i class="fas fa-user-tie"></i>
+                                    <div>
+                                        <h4>From Agent</h4>
+                                        <p>Visit nearby agent point</p>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="addAmount">Amount (BDT)</label>
+                        <input type="number" id="addAmount" placeholder="0.00" min="100" max="50000">
+                    </div>
+                    
+                    <button class="btn-primary" id="confirmAddBtn">Add Money</button>
+                </div>
+            </div>
+
+            <!-- Cash Out Screen -->
+            <div class="screen" id="cashOutScreen">
+                <div class="screen-header">
+                    <button class="back-btn" data-screen="dashboardScreen">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <h2>Cash Out</h2>
+                </div>
+                
+                <div class="form-container">
+                    <div class="input-group">
+                        <label for="agentNumber">Agent Number</label>
+                        <div class="input-with-prefix">
+                            <span class="prefix">+88</span>
+                            <input type="tel" id="agentNumber" placeholder="Agent mobile number" maxlength="11">
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="cashoutAmount">Amount (BDT)</label>
+                        <input type="number" id="cashoutAmount" placeholder="0.00" min="100" max="25000">
+                        <small class="fee-notice">Cash Out Fee: 1.85%</small>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="cashoutPin">Enter PIN</label>
+                        <div class="pin-input">
+                            <input type="password" id="cashoutPin" maxlength="4" placeholder="****">
+                            <button class="toggle-pin" id="toggleCashoutPin">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <button class="btn-primary" id="confirmCashoutBtn">Cash Out</button>
+                </div>
+            </div>
+
+            <!-- Statement Screen -->
+            <div class="screen" id="statementScreen">
+                <div class="screen-header">
+                    <button class="back-btn" data-screen="dashboardScreen">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <h2>Transaction History</h2>
+                </div>
+                
+                <div class="filter-options">
+                    <select id="filterPeriod">
+                        <option value="7">Last 7 Days</option>
+                        <option value="30" selected>Last 30 Days</option>
+                        <option value="90">Last 3 Months</option>
+                        <option value="all">All Time</option>
+                    </select>
+                    
+                    <select id="filterType">
+                        <option value="all">All Transactions</option>
+                        <option value="send">Send Money</option>
+                        <option value="receive">Received</option>
+                        <option value="cashout">Cash Out</option>
+                        <option value="recharge">Mobile Recharge</option>
+                    </select>
+                </div>
+                
+                <div class="statement-list" id="statementList">
+                    <!-- Statement items will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Mobile Recharge Screen -->
+            <div class="screen" id="mobileRechargeScreen">
+                <div class="screen-header">
+                    <button class="back-btn" data-screen="dashboardScreen">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <h2>Mobile Recharge</h2>
+                </div>
+                
+                <div class="form-container">
+                    <div class="operator-select">
+                        <h3>Select Operator</h3>
+                        <div class="operator-options">
+                            <button class="operator-option active" data-operator="gp">
+                                <img src="https://img.icons8.com/color/48/000000/bangladesh.png" alt="GP">
+                                <span>Grameenphone</span>
+                            </button>
+                            <button class="operator-option" data-operator="robi">
+                                <img src="https://img.icons8.com/color/48/000000/bangladesh.png" alt="Robi">
+                                <span>Robi</span>
+                            </button>
+                            <button class="operator-option" data-operator="banglalink">
+                                <img src="https://img.icons8.com/color/48/000000/bangladesh.png" alt="Banglalink">
+                                <span>Banglalink</span>
+                            </button>
+                            <button class="operator-option" data-operator="airtel">
+                                <img src="https://img.icons8.com/color/48/000000/bangladesh.png" alt="Airtel">
+                                <span>Airtel</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="rechargeNumber">Mobile Number</label>
+                        <div class="input-with-prefix">
+                            <span class="prefix">+88</span>
+                            <input type="tel" id="rechargeNumber" placeholder="01XXXXXXXXX" maxlength="11">
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="rechargeAmount">Amount (BDT)</label>
+                        <input type="number" id="rechargeAmount" placeholder="0.00" min="10" max="1000">
+                    </div>
+                    
+                    <div class="recharge-packs">
+                        <h4>Popular Packs</h4>
+                        <div class="pack-grid">
+                            <button class="pack-option" data-amount="49">49</button>
+                            <button class="pack-option" data-amount="99">99</button>
+                            <button class="pack-option" data-amount="199">199</button>
+                            <button class="pack-option" data-amount="299">299</button>
+                        </div>
+                    </div>
+                    
+                    <button class="btn-primary" id="confirmRechargeBtn">Recharge Now</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" data-screen="dashboardScreen">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </button>
+            <button class="nav-item" data-screen="statementScreen">
+                <i class="fas fa-history"></i>
+                <span>History</span>
+            </button>
+            <button class="nav-item" id="scanPayBtn">
+                <div class="scan-btn">
+                    <i class="fas fa-qrcode"></i>
+                </div>
+                <span>Scan & Pay</span>
+            </button>
+            <button class="nav-item" id="offersBtn">
+                <i class="fas fa-gift"></i>
+                <span>Offers</span>
+            </button>
+            <button class="nav-item" data-screen="profileScreen">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </button>
+        </nav>
+
+        <!-- Modal for Transaction Confirmation -->
+        <div class="modal" id="confirmationModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modalTitle">Confirm Transaction</h3>
+                    <button class="close-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div id="modalDetails">
+                        <!-- Transaction details will be inserted here -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn-secondary" id="cancelTransaction">Cancel</button>
+                    <button class="btn-primary" id="confirmTransaction">Confirm</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notification Panel -->
+        <div class="notification-panel" id="notificationPanel">
+            <div class="panel-header">
+                <h3>Notifications</h3>
+                <button class="close-panel">&times;</button>
+            </div>
+            <div class="panel-body">
+                <div class="notification-list">
+                    <!-- Notifications will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- PIN Pad Modal -->
+        <div class="modal" id="pinModal">
+            <div class="modal-content pin-modal">
+                <h3>Enter PIN</h3>
+                <div class="pin-display">
+                    <div class="pin-dot" data-index="0"></div>
+                    <div class="pin-dot" data-index="1"></div>
+                    <div class="pin-dot" data-index="2"></div>
+                    <div class="pin-dot" data-index="3"></div>
+                </div>
+                <div class="pin-pad">
+                    <div class="pin-row">
+                        <button class="pin-key" data-key="1">1</button>
+                        <button class="pin-key" data-key="2">2</button>
+                        <button class="pin-key" data-key="3">3</button>
+                    </div>
+                    <div class="pin-row">
+                        <button class="pin-key" data-key="4">4</button>
+                        <button class="pin-key" data-key="5">5</button>
+                        <button class="pin-key" data-key="6">6</button>
+                    </div>
+                    <div class="pin-row">
+                        <button class="pin-key" data-key="7">7</button>
+                        <button class="pin-key" data-key="8">8</button>
+                        <button class="pin-key" data-key="9">9</button>
+                    </div>
+                    <div class="pin-row">
+                        <button class="pin-key empty"></button>
+                        <button class="pin-key" data-key="0">0</button>
+                        <button class="pin-key" id="pinBackspace">
+                            <i class="fas fa-backspace"></i>
+                        </button>
+                    </div>
+                </div>
+                <button class="btn-secondary close-pin">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
